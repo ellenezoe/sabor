@@ -1,3 +1,10 @@
 node_modules/
+npm-debug.log
 
+dockerfile
+.git
+.gitignore
+
+docker-compose.yml
+coverage
 *.log
