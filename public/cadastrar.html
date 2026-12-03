@@ -1,19 +1,178 @@
-<!DOCTYPE html>
 
-<html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Vendedores</title>
+
+    <link rel="stylesheet" href="cadastro.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
 
 <body>
-    <form id="formCadastro">
-        <input id="nome_vendedor" name="nome_vendedor" type="text" required>
-        <input id="telefone_vendedor" name="telefone_vendedor" type="text" required>
-        <input id="email_vendedor" name="email_vendedor" type="email" required>
-        <input id="senha_vendedor" name="senha_vendedor" type="password" required>
-        <input id="localidade_vendedor" name="localidade_vendedor" type="text" required>
-        <input id="imagem_vendedor" name="imagem_vendedor" type="file" accept="image/*" required>
 
-        <button id="btnCadastrar" type="submit">Cadastrar</button>
-    </form>
-    <script scr="./cadastrar.js"></script>
+    <main class="cadastro-container">
+        <section class="cadastro-card">
+            <div class="cadastro-header">
+                <div class="logo-icon">
+                    <i class="material-icons">eco</i>
+                </div>
+
+                <span class="cadastro-tag">
+                    <i class="material-icons">storefront</i>
+                    Área do vendedor
+                </span>
+
+                <h1>Faça parte da nossa comunidade!</h1>
+
+                <p>
+                    Cadastre-se para apresentar seus produtos,
+                    ampliar suas vendas e alcançar novos clientes.
+                </p>
+            </div>
+
+            <form id="formCadastro" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="nome_vendedor">
+                        Nome completo
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">person</i>
+                        <input
+                            id="nome_vendedor"
+                            name="nome_vendedor"
+                            type="text"
+                            placeholder="Digite seu nome completo"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone_vendedor">
+                        Telefone
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">phone</i>
+                        <input
+                            id="telefone_vendedor"
+                            name="telefone_vendedor"
+                            type="text"
+                            placeholder="(00) 00000-0000"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email_vendedor">
+                        E-mail
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">email</i>
+                        <input
+                            id="email_vendedor"
+                            name="email_vendedor"
+                            type="email"
+                            placeholder="seuemail@exemplo.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="senha_vendedor">
+                        Senha
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">lock</i>
+                        <input
+                            id="senha_vendedor"
+                            name="senha_vendedor"
+                            type="password"
+                            placeholder="Crie uma senha"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="localidade_vendedor">
+                        Localidade
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">location_on</i>
+                        <input
+                            id="localidade_vendedor"
+                            name="localidade_vendedor"
+                            type="text"
+                            placeholder="Cidade e estado"
+                            autocomplete="address-level2"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="imagem_vendedor">
+                        Foto do vendedor ou perfil
+                    </label>
+                    <div class="file-wrapper">
+                        <i class="material-icons">add_a_photo</i>
+                        <input
+                            id="imagem_vendedor"
+                            name="imagem_vendedor"
+                            type="file"
+                            accept="image/*"
+                            required
+                        >
+                    </div>
+
+                    <small class="input-help">
+                        Selecione uma imagem do seu dispositivo.
+                    </small>
+                </div>
+
+                <button id="btnCdastrar" type="submit" class="btn-cadastrar">
+                    Cadastrar
+                    <i class="material-icons">arrow_forward</i>
+                </button>
+
+            </form>
+            <div class="login-link">
+
+                <p>Já possui uma conta?</p>
+
+                <a href="entrar.html" class="btn-entrar">
+                    <i class="material-icons">login</i>
+                    Entrar na minha conta
+                </a>
+
+            </div>
+
+            <div class="cadastro-footer">
+                <i class="material-icons">eco</i>
+                Conectando produtores e consumidores.
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="cadastrar.js"></script>
+
 </body>
-
 </html>

@@ -1,0 +1,476 @@
+
+/* =========================================================
+   VARIÁVEIS
+   ========================================================= */
+
+:root {
+    --verde: #31511f;
+    --verde-escuro: #203817;
+    --verde-medio: #4d702b;
+    --verde-claro: #edf5e8;
+    --lima: #a8df65;
+    --creme: #f8f7f1;
+    --branco: #ffffff;
+    --texto: #24331d;
+    --texto-claro: #687261;
+    --borda: #dce7d3;
+
+    --sombra: 0 10px 30px rgba(27, 48, 20, 0.10);
+    --sombra-forte: 0 18px 45px rgba(15, 35, 10, 0.20);
+}
+
+
+/* =========================================================
+   RESET E BASE
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "DM Sans", Arial, Helvetica, sans-serif;
+    color: var(--texto);
+
+    background:
+        radial-gradient(
+            circle at top left,
+            #e3efd8,
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #f8f7f1,
+            #edf5e8
+        );
+}
+
+input,
+button {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   CONTAINER
+   ========================================================= */
+
+.cadastro-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+    padding: 45px 20px;
+}
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.cadastro-card {
+    width: 100%;
+    max-width: 540px;
+
+    padding: 42px;
+
+    border: 1px solid rgba(220, 231, 211, 0.9);
+    border-radius: 24px;
+
+    background-color: var(--branco);
+
+    box-shadow: var(--sombra-forte);
+
+    animation: aparecer 0.6s ease;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
+
+.cadastro-header {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 18px;
+
+    border-radius: 19px;
+
+    background-color: var(--verde-claro);
+    color: var(--verde-medio);
+}
+
+.logo-icon i {
+    font-size: 35px;
+}
+
+.cadastro-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-bottom: 15px;
+    padding: 7px 13px;
+
+    border: 1px solid var(--borda);
+    border-radius: 30px;
+
+    background-color: var(--verde-claro);
+    color: var(--verde);
+
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.cadastro-tag i {
+    font-size: 17px;
+}
+
+.cadastro-header h1 {
+    margin-bottom: 12px;
+
+    color: var(--verde-escuro);
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.cadastro-header p {
+    color: var(--texto-claro);
+
+    font-size: 0.94rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   FORMULÁRIO
+   ========================================================= */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--verde-escuro);
+
+    font-size: 0.87rem;
+    font-weight: 800;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 15px;
+
+    color: var(--verde-medio);
+    font-size: 21px;
+
+    pointer-events: none;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 51px;
+
+    padding: 0 15px 0 48px;
+
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+
+    outline: none;
+
+    background-color: #fbfcf9;
+    color: var(--texto);
+
+    font-size: 0.88rem;
+
+    transition: all 0.2s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #9aa392;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--verde-medio);
+
+    background-color: var(--branco);
+
+    box-shadow: 0 0 0 3px rgba(77, 112, 43, 0.12);
+}
+
+
+/* =========================================================
+   CAMPO DE ARQUIVO
+   ========================================================= */
+
+.file-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 58px;
+    padding: 10px 14px;
+
+    border: 1px dashed #b6cba5;
+    border-radius: 10px;
+
+    background-color: #fbfcf9;
+
+    transition: all 0.2s ease;
+}
+
+.file-wrapper:hover {
+    border-color: var(--verde-medio);
+    background-color: var(--verde-claro);
+}
+
+.file-wrapper i {
+    color: var(--verde-medio);
+    font-size: 25px;
+}
+
+.file-wrapper input {
+    width: 100%;
+    min-width: 0;
+
+    color: var(--texto-claro);
+    font-size: 0.78rem;
+}
+
+.file-wrapper input::file-selector-button {
+    padding: 8px 12px;
+
+    margin-right: 9px;
+
+    border: none;
+    border-radius: 7px;
+
+    background-color: var(--verde-claro);
+    color: var(--verde);
+
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.input-help {
+    display: block;
+
+    margin-top: 7px;
+
+    color: var(--texto-claro);
+    font-size: 0.74rem;
+}
+
+
+/* =========================================================
+   BOTÃO CADASTRAR
+   ========================================================= */
+
+.btn-cadastrar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    height: 52px;
+
+    margin-top: 29px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: var(--verde);
+
+    color: var(--branco);
+
+    font-size: 0.95rem;
+    font-weight: 800;
+
+    transition: all 0.2s ease;
+}
+
+.btn-cadastrar:hover {
+    background-color: var(--verde-medio);
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--sombra);
+}
+
+.btn-cadastrar:active {
+    transform: scale(0.98);
+}
+
+.btn-cadastrar i {
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   LINK DE LOGIN
+   ========================================================= */
+
+.login-link {
+    margin-top: 28px;
+    padding-top: 23px;
+
+    border-top: 1px solid #edf1e9;
+
+    text-align: center;
+}
+
+.login-link p {
+    margin-bottom: 13px;
+
+    color: var(--texto-claro);
+    font-size: 0.86rem;
+}
+
+.btn-entrar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 46px;
+
+    border: 1px solid var(--verde-medio);
+    border-radius: 9px;
+
+    background-color: var(--branco);
+    color: var(--verde);
+
+    font-size: 0.88rem;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+.btn-entrar:hover {
+    background-color: var(--verde-claro);
+    transform: translateY(-2px);
+}
+
+.btn-entrar i {
+    font-size: 19px;
+}
+
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+
+.cadastro-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    margin-top: 29px;
+
+    color: var(--texto-claro);
+    font-size: 0.75rem;
+}
+
+.cadastro-footer i {
+    color: var(--verde-medio);
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   ANIMAÇÃO
+   ========================================================= */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .cadastro-container {
+        padding: 20px 13px;
+    }
+
+    .cadastro-card {
+        padding: 29px 21px;
+        border-radius: 19px;
+    }
+
+    .cadastro-header h1 {
+        font-size: 1.75rem;
+    }
+
+    .cadastro-header p {
+        font-size: 0.86rem;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .input-wrapper input {
+        height: 48px;
+        font-size: 0.83rem;
+    }
+
+    .btn-cadastrar {
+        height: 49px;
+    }
+
+    .file-wrapper input {
+        font-size: 0.68rem;
+    }
+}

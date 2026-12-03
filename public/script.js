@@ -200,18 +200,7 @@ function renderProducts() {
                 <div class="product-image-wrapper">
                     ${badgeHTML}
 
-                    <button
-                        class="favorite ${isFavorite ? "active" : ""}"
-                        type="button"
-                        data-favorite="${product.id}"
-                        aria-label="Adicionar ${product.name} aos favoritos"
-                        title="Adicionar aos favoritos"
-                    >
-                        <i class="material-icons">
-                            ${isFavorite ? "favorite" : "favorite_border"}
-                        </i>
-                    </button>
-
+                    
                     <img
                         class="product-image"
                         src="${product.image}"

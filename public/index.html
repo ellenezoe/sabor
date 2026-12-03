@@ -78,13 +78,7 @@
                         </a>
                     </li>
 
-                    <li>
-                        <a href="#carrinho" class="cart-link modal-trigger" data-target="cartModal">
-                            <i class="material-icons left">shopping_cart</i>
-                            Carrinho
-                            <span id="cartCount" class="badge-cart">0</span>
-                        </a>
-                    </li>
+                   
                 </ul>
             </div>
         </nav>
@@ -124,12 +118,7 @@
             </a>
         </li>
 
-        <li>
-            <a href="#favoritos" class="sidenav-close">
-                <i class="material-icons">favorite_border</i>
-                Favoritos
-            </a>
-        </li>
+
 
         <li>
             <a href="#contato" class="sidenav-close">
@@ -138,13 +127,7 @@
             </a>
         </li>
 
-        <li>
-            <a href="#!" class="sidenav-close modal-trigger" data-target="cartModal">
-                <i class="material-icons">shopping_cart</i>
-                Carrinho
-                <span id="cartCountMobile" class="new badge badge-mobile">0</span>
-            </a>
-        </li>
+       
     </ul>
 
     <!-- =====================================================
@@ -208,10 +191,6 @@
 
                         <h2>Compre com praticidade</h2>
 
-                        <p>
-                            Escolha seus alimentos favoritos, adicione ao carrinho
-                            e monte seu pedido de um jeito simples.
-                        </p>
 
                         <a href="#produtos" class="btn btn-hero waves-effect waves-light">
                             Ver produtos
@@ -325,11 +304,7 @@
 
                     <!-- Ordenação -->
                     <div class="filter-area">
-                        <a class="btn-flat dropdown-trigger filter-button" href="#!" data-target="sortDropdown">
-                            <i class="material-icons left">tune</i>
-                            Ordenar
-                            <i class="material-icons right">arrow_drop_down</i>
-                        </a>
+                        
 
                         <ul id="sortDropdown" class="dropdown-content">
                             <li>
@@ -454,10 +429,6 @@
 
                             <h3>Cuidado em cada pedido</h3>
 
-                            <p>
-                                Organizamos a sua compra com atenção, do carrinho
-                                até a entrega.
-                            </p>
                         </div>
                     </article>
 
@@ -469,10 +440,7 @@
 
                             <h3>Mais praticidade</h3>
 
-                            <p>
-                                Faça seu pedido online e acompanhe todos os itens
-                                escolhidos no carrinho.
-                            </p>
+                           
                         </div>
                     </article>
                 </div>
@@ -549,7 +517,7 @@
                         <li><a href="#inicio">Início</a></li>
                         <li><a href="#produtos">Produtos</a></li>
                         <li><a href="#safra">Safra do mês</a></li>
-                        <li><a href="#!">Como comprar</a></li>
+                      
                         <li><a href="#!">Política de privacidade</a></li>
                     </ul>
                 </div>
@@ -639,29 +607,17 @@
          MODAL: CARRINHO
          ===================================================== -->
     <div id="cartModal" class="modal cart-modal">
-        <div class="modal-content">
-            <button type="button" class="modal-close close-modal" aria-label="Fechar carrinho">
-                <i class="material-icons">close</i>
-            </button>
-
+       
             <div class="cart-modal-heading">
                 <div class="modal-icon">
                     <i class="material-icons">shopping_cart</i>
                 </div>
 
-                <div>
-                    <h4>Seu carrinho</h4>
-                    <p id="cartItemsText">Seu carrinho está vazio.</p>
-                </div>
             </div>
 
             <div id="cartItems" class="cart-items"></div>
 
-            <div id="cartEmpty" class="cart-empty">
-                <i class="material-icons">shopping_basket</i>
-                <h5>Seu carrinho está vazio</h5>
-                <p>Adicione produtos frescos para começar o seu pedido.</p>
-            </div>
+           
 
             <div id="cartSummary" class="cart-summary hide">
                 <div class="cart-total">
