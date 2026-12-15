@@ -17,6 +17,7 @@ const rotasProduto = require("./routes/product.route.js");
 const rotasCooperativa = require("./routes/cooperativas.route.js");
 const rotasCooperativaVendedor = require("./routes/cooperativa_vendedor.route.js");
 
+
 const app = express();//Inicializa o servidor express
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
