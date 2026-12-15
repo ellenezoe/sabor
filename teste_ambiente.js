@@ -7,5 +7,5 @@ if(process.env.AMBIENTE == "prod"){
 
 if(process.env.AMBIENTE == "dev"){
     console.info("Ambiente em desenvolvimento");
-    return;
+    return
 }

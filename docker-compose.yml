@@ -1,0 +1,56 @@
+# Execução local: app + MySQL, com dados persistentes.
+#   Subir:      docker compose up -d --build
+#   Parar:      docker compose down          (os dados continuam salvos)
+#   Apagar tudo (inclui banco e imagens): docker compose down -v
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: mysql_sabor_tapajos
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "senhaADMIN"
+      MYSQL_DATABASE: "site_db"
+      MYSQL_USER: "usuario"
+      MYSQL_PASSWORD: "senhaUSUARIO"
+      TZ: "America/Santarem"
+    ports:
+      # 3307 no computador, para não conflitar com um MySQL já instalado nele
+      - "3307:3306"
+    volumes:
+      # Volume nomeado gerenciado pelo Docker: o banco sobrevive a down/up/rebuild
+      - mysql_data:/var/lib/mysql
+    command:
+      - "--character-set-server=utf8mb4"
+      - "--collation-server=utf8mb4_unicode_ci"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-psenhaADMIN"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    container_name: app_sabor_tapajos
+    restart: unless-stopped
+    environment:
+      AMBIENTE: "dev"
+      PORT: "3000"
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: "site_db"
+      DB_USER: "usuario"
+      DB_PASS: "senhaUSUARIO"
+      UPLOAD_DIR: /app/uploads
+      TZ: "America/Santarem"
+    ports:
+      - "3000:3000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      # Imagens enviadas ficam num volume nomeado (sem problemas de permissão no host)
+      - uploads_data:/app/uploads
+
+volumes:
+  mysql_data:
+  uploads_data:

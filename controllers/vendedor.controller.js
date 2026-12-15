@@ -20,8 +20,7 @@ const VendedorController = {
             }
 
             return res.status(200).json({
-                mensagem: "Entrada no sistema com sucesso",
-                dados: {
+                mensagem: "Entrada no sistema com sucesso", dados: {
                     id: vendedor.id_vendedor,
                     nome: vendedor.nome_vendedor
                 }
@@ -31,6 +30,7 @@ const VendedorController = {
             return res.status(500).json({ erro: 'Erro no servidor' });
         }
 
+
     },
 
     /**
@@ -38,18 +38,11 @@ const VendedorController = {
      * @param {*} req 
      * @param {*} res 
      */
-
     async cadastrar(req, res) {
+        if (!req.file) {
+            return res.status(400).json({ error: "Imagem não enviada" });
+        }
         try {
-
-            // Verifica se a imagem foi enviada
-            if (!req.file) {
-                return res.status(400).json({
-                    mensagem: "Imagem não enviada"
-                });
-            }
-
-            // Captura os dados recebidos pelo formulário
             const {
                 nome_vendedor,
                 telefone_vendedor,
@@ -58,39 +51,28 @@ const VendedorController = {
                 localidade_vendedor
             } = req.body;
 
-            const imagem_vendedor = req.file;
+            const imagem = req.file;
 
-            // Organiza os dados para inserir no banco
             const dados = {
-                imagem_vendedor: `/uploads/${imagem_vendedor.filename}`,
-                nome_vendedor,
-                telefone_vendedor,
-                email_vendedor,
-                senha_vendedor,
-                localidade_vendedor
+                imagem_vendedor: `/uploads/${imagem.filename}`,
+                nome_vendedor: nome_vendedor,
+                telefone_vendedor: telefone_vendedor,
+                email_vendedor: email_vendedor,
+                senha_vendedor: senha_vendedor,
+                localidade_vendedor: localidade_vendedor
             };
 
-            // Insere os dados na tabela vendedores
-            const [id] = await db("vendedores").insert(dados);
-
-            return res.status(201).json({
-                mensagem: "Vendedor cadastrado com sucesso!",
-                id
-            });
-
+            const id = await db.inserir('vendedores', dados, 'id_vendedor');
+            res.status(201).json({ mensagem: "Vendedor cadastrado", id });
         } catch (error) {
-
-            console.error("Erro ao cadastrar vendedor:", error);
-
-            return res.status(500).json({
-                mensagem: "Erro ao cadastrar vendedor",
+            res.status(500).json({
+                mensagem: "erro ao cadastrar vendedor",
                 erro: error.message
-            });
+            })
         }
     },
-
     /**
-     * Função para listar os vendedores cadastrados
+     * Função para listar vendedores cadastrados
      * @param {*} req 
      * @param {*} res 
      */
@@ -104,9 +86,8 @@ const VendedorController = {
      * @param {*} res 
      */
     async atualizar(req, res) {
-        await db('vendedores')
-            .where({ id_vendedor: req.params.id_vendedor })
-            .update(req.body);
+        await db('vendedores').where({ id_vendedor: req.params.id_vendedor }).update(req.body);
+
         res.json({ mensagem: "Vendedor atualizado!" });
     },
     /**
@@ -115,9 +96,7 @@ const VendedorController = {
      * @param {*} res 
      */
     async apagar(req, res) {
-        await db('vendedores')
-            .where({ id_vendedor: req.params.id_vendedor })
-            .del();
+        await db('vendedores').where({ id_vendedor: req.params.id_vendedor }).del();
         res.json({ mensagem: "Vendedor removido!" });
     },
 };

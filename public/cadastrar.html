@@ -1,178 +1,200 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Cadastro de Vendedores</title>
-
-    <link rel="stylesheet" href="cadastro.css">
+    <meta name="description" content="Cadastre-se como vendedor no Sabor da Terra Tapajós.">
+    <title>Cadastro de vendedor | Sabor da Terra Tapajós</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="cadastro.css">
 </head>
 
 <body>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Sabor da Terra Tapajós - página inicial">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M19.5 4.5C13 4.5 7.5 8 7.5 15.2c0 1.4.4 2.8 1.1 4.3M8.6 19.5c5.2-1.2 9.3-4.8 10.9-15Z"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M5 20c.1-3.3 1.4-6.1 3.8-8.4" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" />
+                </svg>
+            </span>
+            <span>Sabor da Terra Tapajós</span>
+        </a>
 
-    <main class="cadastro-container">
-        <section class="cadastro-card">
-            <div class="cadastro-header">
-                <div class="logo-icon">
-                    <i class="material-icons">eco</i>
-                </div>
+        <a class="topbar-link" href="index.html">
+            Voltar à loja
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </a>
+    </header>
 
-                <span class="cadastro-tag">
-                    <i class="material-icons">storefront</i>
-                    Área do vendedor
+    <main class="page">
+        <div class="auth-layout">
+            <aside class="promo-card" aria-labelledby="promo-title">
+                <span class="promo-tag">
+                    <span class="promo-dot" aria-hidden="true"></span>
+                    Feito para produtores locais
                 </span>
 
-                <h1>Faça parte da nossa comunidade!</h1>
+                <h2 id="promo-title">Leve seus produtos para mais gente.</h2>
 
                 <p>
-                    Cadastre-se para apresentar seus produtos,
-                    ampliar suas vendas e alcançar novos clientes.
+                    Cadastre sua banca, organize seus produtos e comece a vender
+                    para clientes que valorizam o que é fresco e de origem local.
                 </p>
-            </div>
 
-            <form id="formCadastro" enctype="multipart/form-data">
-                <div class="form-group">
-                    <label for="nome_vendedor">
-                        Nome completo
-                    </label>
-                    <div class="input-wrapper">
-                        <i class="material-icons">person</i>
-                        <input
-                            id="nome_vendedor"
-                            name="nome_vendedor"
-                            type="text"
-                            placeholder="Digite seu nome completo"
-                            autocomplete="name"
-                            required
-                        >
-                    </div>
+                <ul class="promo-list">
+                    <li>
+                        <span class="promo-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                        <span>
+                            <strong>Cadastro gratuito</strong>
+                            <small>Comece a vender sem mensalidade.</small>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="promo-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M4 7h16v10H4zM8 11h3M8 14h6" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                        <span>
+                            <strong>Gestão simples</strong>
+                            <small>Atualize produtos e pedidos em poucos cliques.</small>
+                        </span>
+                    </li>
+
+                    <li>
+                        <span class="promo-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 21s7-3.6 7-10V5l-7-2-7 2v6c0 6.4 7 10 7 10Z" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linejoin="round" />
+                                <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                        <span>
+                            <strong>Dados protegidos</strong>
+                            <small>Suas informações ficam seguras com a gente.</small>
+                        </span>
+                    </li>
+                </ul>
+
+                <div class="promo-stat">
+                    <strong>+2.400</strong>
+                    <span>vendedores já fazem parte da nossa rede.</span>
+                </div>
+            </aside>
+
+            <section class="form-card" aria-labelledby="form-title">
+                <div class="form-heading">
+                    <span class="eyebrow">Cadastro de vendedor</span>
+                    <h1 id="form-title">Crie sua conta</h1>
+                    <p>Preencha os dados abaixo para começar a vender no Sabor da Terra Tapajós.</p>
                 </div>
 
-                <div class="form-group">
-                    <label for="telefone_vendedor">
-                        Telefone
-                    </label>
-                    <div class="input-wrapper">
-                        <i class="material-icons">phone</i>
-                        <input
-                            id="telefone_vendedor"
-                            name="telefone_vendedor"
-                            type="text"
-                            placeholder="(00) 00000-0000"
-                            autocomplete="tel"
-                            required
-                        >
-                    </div>
-                </div>
+                <form id="formCadastro" enctype="multipart/form-data">
+                    <div class="form-grid">
+                        <div class="field field--full">
+                            <label for="nome_vendedor">Nome completo</label>
+                            <input id="nome_vendedor" name="nome_vendedor" type="text" placeholder="Ex.: Maria Oliveira"
+                                autocomplete="name" required>
+                        </div>
 
-                <div class="form-group">
-                    <label for="email_vendedor">
-                        E-mail
-                    </label>
-                    <div class="input-wrapper">
-                        <i class="material-icons">email</i>
-                        <input
-                            id="email_vendedor"
-                            name="email_vendedor"
-                            type="email"
-                            placeholder="seuemail@exemplo.com"
-                            autocomplete="email"
-                            required
-                        >
-                    </div>
-                </div>
+                        <div class="field">
+                            <label for="telefone_vendedor">Telefone</label>
+                            <input id="telefone_vendedor" name="telefone_vendedor" type="text"
+                                placeholder="(11) 99999-9999" inputmode="tel" autocomplete="tel" required>
+                        </div>
 
-                <div class="form-group">
-                    <label for="senha_vendedor">
-                        Senha
-                    </label>
-                    <div class="input-wrapper">
-                        <i class="material-icons">lock</i>
-                        <input
-                            id="senha_vendedor"
-                            name="senha_vendedor"
-                            type="password"
-                            placeholder="Crie uma senha"
-                            autocomplete="new-password"
-                            required
-                        >
-                    </div>
-                </div>
+                        <div class="field">
+                            <label for="localidade_vendedor">Localidade</label>
+                            <input id="localidade_vendedor" name="localidade_vendedor" type="text"
+                                placeholder="Cidade / Estado" autocomplete="address-level2" required>
+                        </div>
 
-                <div class="form-group">
-                    <label for="localidade_vendedor">
-                        Localidade
-                    </label>
-                    <div class="input-wrapper">
-                        <i class="material-icons">location_on</i>
-                        <input
-                            id="localidade_vendedor"
-                            name="localidade_vendedor"
-                            type="text"
-                            placeholder="Cidade e estado"
-                            autocomplete="address-level2"
-                            required
-                        >
-                    </div>
-                </div>
+                        <div class="field field--full">
+                            <label for="email_vendedor">E-mail</label>
+                            <input id="email_vendedor" name="email_vendedor" type="email" placeholder="voce@exemplo.com"
+                                autocomplete="email" required>
+                        </div>
 
-                <div class="form-group">
-                    <label for="imagem_vendedor">
-                        Foto do vendedor ou perfil
-                    </label>
-                    <div class="file-wrapper">
-                        <i class="material-icons">add_a_photo</i>
-                        <input
-                            id="imagem_vendedor"
-                            name="imagem_vendedor"
-                            type="file"
-                            accept="image/*"
-                            required
-                        >
+                        <div class="field field--full">
+                            <label for="senha_vendedor">Senha</label>
+                            <div class="password-wrap">
+                                <input id="senha_vendedor" name="senha_vendedor" type="password"
+                                    placeholder="Crie uma senha segura" autocomplete="new-password" required>
+                                <button id="toggleSenha" class="toggle-password" type="button"
+                                    aria-label="Mostrar senha" aria-pressed="false">
+                                    Mostrar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="field field--full">
+                            <label for="imagem_vendedor">Foto de perfil</label>
+                            <div class="file-field">
+                                <input id="imagem_vendedor" name="imagem_vendedor" type="file" accept="image/*"
+                                    class="file-input" aria-label="Selecionar foto de perfil" required>
+                                <div class="file-label">
+                                    <span class="file-preview" id="filePreview" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor"
+                                                stroke-width="1.7" />
+                                            <circle cx="9" cy="10" r="1.5" stroke="currentColor" stroke-width="1.7" />
+                                            <path d="m5 17 4.5-4 3 2.7 2.5-2.2 4 3.5" stroke="currentColor"
+                                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                        <img id="previewImagem" alt="" hidden>
+                                    </span>
+
+                                    <span class="file-copy">
+                                        <strong>Enviar foto de perfil</strong>
+                                        <small id="file-name">PNG ou JPG, até 5 MB</small>
+                                    </span>
+
+                                    <span class="file-action">Selecionar</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
-                    <small class="input-help">
-                        Selecione uma imagem do seu dispositivo.
-                    </small>
-                </div>
+                    <div class="form-actions">
+                        <button id="btnCadastrar" class="btn btn-primary" type="submit">
+                            Cadastrar
+                        </button>
 
-                <button id="btnCdastrar" type="submit" class="btn-cadastrar">
-                    Cadastrar
-                    <i class="material-icons">arrow_forward</i>
-                </button>
+                        <a class="btn btn-secondary" href="entrar.html">
+                            Já tenho cadastro — Entrar
+                        </a>
+                    </div>
 
-            </form>
-            <div class="login-link">
-
-                <p>Já possui uma conta?</p>
-
-                <a href="entrar.html" class="btn-entrar">
-                    <i class="material-icons">login</i>
-                    Entrar na minha conta
-                </a>
-
-            </div>
-
-            <div class="cadastro-footer">
-                <i class="material-icons">eco</i>
-                Conectando produtores e consumidores.
-            </div>
-
-        </section>
-
+                    <p class="form-note">
+                        Ao se cadastrar, você concorda com nossos
+                        <a href="#">termos de uso</a> e
+                        <a href="#">política de privacidade</a>.
+                    </p>
+                </form>
+            </section>
+        </div>
     </main>
 
     <script src="cadastrar.js"></script>
-
 </body>
+
 </html>

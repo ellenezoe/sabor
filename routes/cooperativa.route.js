@@ -1,9 +1,9 @@
 const express = require("express");
 const router = express.Router();
 
-const CooperativaController = require("../controllers/cooperativa.controller.js");
+const CooperativaController = require("../controllers/cooperativa.controller");
 
-//rotas para uso do controlador de cooperativas
+//ROTAS PARA USO DO CONTROLADOR DE COOPERATIVAS
 router.post("/cooperativa/cadastrar", CooperativaController.cadastrar);
 router.get("/cooperativa/listar", CooperativaController.listar);
 router.post("/cooperativa/atualizar/:id_cooperativa", CooperativaController.atualizar);

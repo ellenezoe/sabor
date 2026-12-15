@@ -192,7 +192,7 @@ img {
     padding: 90px 0 40px;
     color: var(--branco);
     background:
-        url("images/banner1.png") center / cover no-repeat;
+        url("./images/Banner\ 2.png") center / cover no-repeat;
 }
 
 .hero-overlay {
@@ -808,7 +808,7 @@ img {
     padding: 72px 0;
     color: var(--branco);
     background:
-        url("images/rambutan-what-is©iStock.avif") center / cover no-repeat;
+        url("./images/Rambutan\ 2.jpg") center / cover no-repeat;
 }
 
 .season-overlay {

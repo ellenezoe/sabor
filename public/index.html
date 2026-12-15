@@ -39,7 +39,7 @@
 
                 <a href="#inicio" class="brand-logo logo">
                     <i class="material-icons left">eco</i>
-                    Sabor da Terra
+                    Sabor da Terra Tapajós
                 </a>
 
                 <!-- Botão do menu mobile -->
@@ -58,27 +58,13 @@
                     </li>
 
                     <li>
-                        <a href="#safra">
+                        <a href="./entrar.html">
                             <i class="material-icons left">eco</i>
-                            Safra
+                            Entrar
                         </a>
                     </li>
 
-                    <li>
-                        <a href="#favoritos">
-                            <i class="material-icons left">favorite_border</i>
-                            Favoritos
-                        </a>
-                    </li>
 
-                    <li>
-                        <a href="#contato">
-                            <i class="material-icons left">support_agent</i>
-                            Contato
-                        </a>
-                    </li>
-
-                   
                 </ul>
             </div>
         </nav>
@@ -112,22 +98,19 @@
         </li>
 
         <li>
-            <a href="#safra" class="sidenav-close">
+            <a href="./entrar.html" class="sidenav-close">
                 <i class="material-icons">eco</i>
-                Safra do mês
+                Entrar
             </a>
         </li>
-
-
 
         <li>
-            <a href="#contato" class="sidenav-close">
-                <i class="material-icons">support_agent</i>
-                Contato
-            </a>
+
         </li>
 
-       
+
+
+
     </ul>
 
     <!-- =====================================================
@@ -168,36 +151,11 @@
                     </form>
 
                     <!-- Botão CEP -->
-                    <button type="button" class="cep-button modal-trigger" data-target="cepModal">
-                        <span class="cep-icon-box">
-                            <i class="material-icons">location_on</i>
-                        </span>
 
-                        <span class="cep-text">
-                            <strong id="cepButtonText">Informe seu CEP</strong>
-                            <small>Veja a disponibilidade para sua região</small>
-                        </span>
-
-                        <i class="material-icons cep-arrow">chevron_right</i>
-                    </button>
                 </div>
 
                 <!-- Card lateral -->
-                <div class="col s12 l4 offset-l1">
-                    <aside class="delivery-card">
-                        <div class="delivery-icon-box">
-                            <i class="material-icons">local_shipping</i>
-                        </div>
 
-                        <h2>Compre com praticidade</h2>
-
-
-                        <a href="#produtos" class="btn btn-hero waves-effect waves-light">
-                            Ver produtos
-                            <i class="material-icons right">arrow_downward</i>
-                        </a>
-                    </aside>
-                </div>
             </div>
 
             <!-- Categorias -->
@@ -214,64 +172,56 @@
                 <div class="categories" aria-label="Categorias de produtos">
                     <button type="button" class="category active" data-category="todos">
                         <span class="category-image">
-                            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=250&q=80"
-                                alt="Todos os produtos">
+                            <img src="./images/promocoes.jpeg" alt="Todos os produtos">
                         </span>
                         <span>Todos</span>
                     </button>
 
                     <button type="button" class="category" data-category="frutas">
                         <span class="category-image">
-                            <img src="images/frutas.jpg"
-                                alt="Frutas">
+                            <img src="./images/frutas.jpg" alt="Frutas">
                         </span>
                         <span>Frutas</span>
                     </button>
 
                     <button type="button" class="category" data-category="verduras">
                         <span class="category-image">
-                            <img src="images/verduras.jpeg"
-                                alt="Verduras">
+                            <img src="./images/verduras.jpeg" alt="Verduras">
                         </span>
                         <span>Verduras</span>
                     </button>
 
                     <button type="button" class="category" data-category="legumes">
                         <span class="category-image">
-                            <img src="images/legumes.jpg"
-                                alt="Legumes">
+                            <img src="./images/legumes.jpg" alt="Legumes">
                         </span>
                         <span>Legumes</span>
                     </button>
 
                     <button type="button" class="category" data-category="temperos">
                         <span class="category-image">
-                            <img src="images/temperos.jpg"
-                                alt="Temperos">
+                            <img src="./images/temperos.jpg" alt="Temperos">
                         </span>
                         <span>Temperos</span>
                     </button>
 
                     <button type="button" class="category" data-category="polpas">
                         <span class="category-image">
-                            <img src="images/polpas.jpeg"
-                                alt="Polpas de fruta">
+                            <img src="./images/polpas.jpeg" alt="Polpas de fruta">
                         </span>
                         <span>Polpas</span>
                     </button>
 
                     <button type="button" class="category" data-category="naturais">
                         <span class="category-image">
-                            <img src="images/remedios.jpeg"
-                                alt="Produtos naturais">
+                            <img src="./images/remedios.jpeg" alt="Produtos naturais">
                         </span>
                         <span>Naturais</span>
                     </button>
 
                     <button type="button" class="category" data-category="outros">
                         <span class="category-image">
-                            <img src="images/banner.jpg"
-                                alt="Produtos regionais">
+                            <img src="./images/outros.jpeg" alt="Produtos regionais">
                         </span>
                         <span>Regionais</span>
                     </button>
@@ -304,7 +254,11 @@
 
                     <!-- Ordenação -->
                     <div class="filter-area">
-                        
+                        <a class="btn-flat dropdown-trigger filter-button" href="#!" data-target="sortDropdown">
+                            <i class="material-icons left">tune</i>
+                            Ordenar
+                            <i class="material-icons right">arrow_drop_down</i>
+                        </a>
 
                         <ul id="sortDropdown" class="dropdown-content">
                             <li>
@@ -381,8 +335,8 @@
                     </div>
 
                     <div class="col s12 m5 center-align">
-                        <img src="images/rambutan.webp"
-                            alt="Frutas tropicais em uma cesta" class="season-image responsive-img">
+                        <img src="./images/Rambutan.webp" alt="Frutas tropicais em uma cesta"
+                            class="season-image responsive-img">
                     </div>
                 </div>
             </div>
@@ -424,11 +378,15 @@
                     <article class="col s12 m4">
                         <div class="benefit-card">
                             <div class="benefit-icon">
-                              
+                                <i class="material-icons">favorite</i>
                             </div>
 
                             <h3>Cuidado em cada pedido</h3>
 
+                            <p>
+                                Organizamos a sua compra com atenção, do carrinho
+                                até a entrega.
+                            </p>
                         </div>
                     </article>
 
@@ -440,7 +398,10 @@
 
                             <h3>Mais praticidade</h3>
 
-                           
+                            <p>
+                                Faça seu pedido online e acompanhe todos os itens
+                                escolhidos no carrinho.
+                            </p>
                         </div>
                     </article>
                 </div>
@@ -448,33 +409,7 @@
         </section>
 
         <!-- Chamada final -->
-        <section class="newsletter-section" id="contato">
-            <div class="container">
-                <div class="newsletter-content">
-                    <div>
-                        <span class="section-eyebrow">Novidades da feira</span>
-                        <h2>Receba ofertas e produtos da estação.</h2>
-                        <p>
-                            Cadastre seu e-mail e fique por dentro das novidades
-                            da Sabor da Terra Tapajós.
-                        </p>
-                    </div>
 
-                    <form id="newsletterForm" class="newsletter-form">
-                        <label for="newsletterEmail" class="sr-only">
-                            Seu e-mail
-                        </label>
-
-                        <input id="newsletterEmail" type="email" placeholder="Digite seu melhor e-mail" required>
-
-                        <button class="btn waves-effect waves-light" type="submit">
-                            Quero receber
-                            <i class="material-icons right">send</i>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
     </main>
 
     <!-- =====================================================
@@ -517,8 +452,7 @@
                         <li><a href="#inicio">Início</a></li>
                         <li><a href="#produtos">Produtos</a></li>
                         <li><a href="#safra">Safra do mês</a></li>
-                      
-                        <li><a href="#!">Política de privacidade</a></li>
+
                     </ul>
                 </div>
 
@@ -558,7 +492,7 @@
 
                 <span class="right hide-on-small-only">
                     Feito com carinho na Amazônia
-                   
+                    <i class="material-icons tiny">favorite</i>
                 </span>
             </div>
         </div>
@@ -567,57 +501,35 @@
     <!-- =====================================================
          MODAL: CEP
          ===================================================== -->
-    <div id="cepModal" class="modal">
-        <div class="modal-content">
-            <button type="button" class="modal-close close-modal" aria-label="Fechar modal">
-                <i class="material-icons">close</i>
-            </button>
 
-            <div class="modal-icon">
-                <i class="material-icons">location_on</i>
-            </div>
-
-            <h4>Informe seu CEP</h4>
-
-            <p>
-                Digite o CEP para verificarmos a disponibilidade de entrega para
-                a sua região.
-            </p>
-
-            <form id="cepForm">
-                <div class="input-field">
-                    <i class="material-icons prefix">place</i>
-
-                    <input id="cepInput" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" required>
-
-                    <label for="cepInput" class="active">
-                        CEP de entrega
-                    </label>
-                </div>
-
-                <button type="submit" class="btn btn-full waves-effect waves-light">
-                    Verificar disponibilidade
-                    <i class="material-icons right">arrow_forward</i>
-                </button>
-            </form>
-        </div>
-    </div>
 
     <!-- =====================================================
          MODAL: CARRINHO
          ===================================================== -->
     <div id="cartModal" class="modal cart-modal">
-       
+        <div class="modal-content">
+            <button type="button" class="modal-close close-modal" aria-label="Fechar carrinho">
+                <i class="material-icons">close</i>
+            </button>
+
             <div class="cart-modal-heading">
                 <div class="modal-icon">
                     <i class="material-icons">shopping_cart</i>
                 </div>
 
+                <div>
+                    <h4>Seu carrinho</h4>
+                    <p id="cartItemsText">Seu carrinho está vazio.</p>
+                </div>
             </div>
 
             <div id="cartItems" class="cart-items"></div>
 
-           
+            <div id="cartEmpty" class="cart-empty">
+                <i class="material-icons">shopping_basket</i>
+                <h5>Seu carrinho está vazio</h5>
+                <p>Adicione produtos frescos para começar o seu pedido.</p>
+            </div>
 
             <div id="cartSummary" class="cart-summary hide">
                 <div class="cart-total">

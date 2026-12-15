@@ -1,7 +1,5 @@
-
 const formCadastro = document.getElementById("formCadastro");
-
-const btnCadastrar = document.getElementById("btnCdastrar");
+const btnCadastrar = document.getElementById("btnCadastrar");
 
 formCadastro.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -21,7 +19,7 @@ formCadastro.addEventListener("submit", async (event) => {
 
     try {
         const response = await fetch(
-            "http://localhost:3000/api/vendedor/cadastrar",
+            "/api/vendedor/cadastrar",
             {
                 method: "POST",
                 body: dados

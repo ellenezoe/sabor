@@ -1,533 +1,666 @@
-const API_BASE = window.location.hostname === "localhost"
-    ? "http://localhost:3000/api"
-    : "/api";
 
-const API = {
-    listar: `${API_BASE}/produto/listar`,
-    cadastrar: `${API_BASE}/produto/cadastrar`,
-    atualizar: (id) => `${API_BASE}/produto/atualizar/${id}`,
-    apagar: (id) => `${API_BASE}/produto/apagar/${id}`
-};
+// Mesma origem do backend: mantenha vazio.
+// Outra origem: por exemplo, "https://api.exemplo.com".
+const SERVER_ORIGIN = "";
+const API_BASE = `${SERVER_ORIGIN}/api/`;
 
-const elementos = {
-    tabela: document.getElementById("tabelaProdutos"),
-    estadoVazio: document.getElementById("estadoVazio"),
-    carregando: document.getElementById("carregando"),
-    alerta: document.getElementById("alerta"),
-    form: document.getElementById("formProduto"),
-    tituloFormulario: document.getElementById("tituloFormulario"),
-    textoBotaoSalvar: document.getElementById("textoBotaoSalvar"),
-    botaoSalvar: document.getElementById("btnSalvar"),
-    botaoCancelar: document.getElementById("btnCancelarEdicao"),
-    previewImagem: document.getElementById("previewImagem"),
-    inputImagem: document.getElementById("image"),
-    textoImagem: document.getElementById("textoImagem"),
-    modalRemover: document.getElementById("modalRemover"),
-    textoRemover: document.getElementById("textoRemover"),
-    botaoConfirmarRemocao: document.getElementById("btnConfirmarRemocao"),
-    botaoCancelarRemocao: document.getElementById("btnCancelarRemocao")
-};
+const $ = (id) => document.getElementById(id);
 
-let produtos = [];
-let produtoEditando = null;
-let produtoParaRemover = null;
-let urlImagemTemporaria = null;
+const money = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL"
+});
 
-function mostrarAlerta(mensagem, tipo = "success") {
-    elementos.alerta.className = `alert ${tipo}`;
-    elementos.alerta.textContent = mensagem;
+const placeholderSvg = `
+      <svg xmlns="http://www.w3.org/2000/svg"
+           width="120" height="120" viewBox="0 0 120 120">
+        <rect width="120" height="120" rx="16" fill="#edf5e8"/>
+        <path d="M32 82V38h56v44H32Z"
+              fill="none" stroke="#4d702b" stroke-width="4"/>
+        <circle cx="48" cy="51" r="6" fill="#a8df65"/>
+        <path d="m35 77 18-18 12 12 9-9 11 15"
+              fill="none" stroke="#4d702b" stroke-width="4"/>
+      </svg>
+    `;
 
-    setTimeout(() => {
-        elementos.alerta.className = "alert";
-        elementos.alerta.textContent = "";
-    }, 4000);
+const PLACEHOLDER =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(placeholderSvg);
+
+let products = [];
+let editingId = null;
+let deletingId = null;
+let currentImage = "";
+let objectUrl = null;
+let loading = false;
+let saving = false;
+let deleting = false;
+let listError = "";
+
+function showNotice(message, error = false) {
+  $("notice").textContent = message;
+  $("notice").classList.toggle("error", error);
+  $("notice").hidden = false;
 }
 
-function formatarPreco(valor) {
-    const numero = Number(valor);
-
-    if (!Number.isFinite(numero)) {
-        return "R$ 0,00";
-    }
-
-    return numero.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
+function showError(id, message) {
+  $(id).textContent = message;
+  $(id).hidden = false;
 }
 
-function normalizarNumero(valor) {
-    return String(valor ?? "")
-        .trim()
-        .replace(/\s/g, "")
-        .replace(",", ".");
+function normalizeText(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 }
 
-function escaparHTML(texto) {
-    return String(texto ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+function categoryKey(product) {
+  return String(product.category || product.categoryLabel || "");
 }
 
-function liberarURLTemporaria() {
-    if (urlImagemTemporaria) {
-        URL.revokeObjectURL(urlImagemTemporaria);
-        urlImagemTemporaria = null;
-    }
+function categoryLabel(product) {
+  return String(
+    product.categoryLabel || product.category || "Sem categoria"
+  );
 }
 
-function exibirImagem(url) {
-    liberarURLTemporaria();
-
-    elementos.previewImagem.src = url;
-    elementos.previewImagem.style.display = "block";
-}
-
-function limparPreview() {
-    liberarURLTemporaria();
-
-    elementos.previewImagem.removeAttribute("src");
-    elementos.previewImagem.style.display = "none";
-}
-
-function limparFormulario() {
-    produtoEditando = null;
-
-    elementos.form.reset();
-
-    limparPreview();
-
-    elementos.inputImagem.required = true;
-
-    elementos.textoImagem.textContent =
-        "Selecione uma imagem para o produto.";
-
-    elementos.tituloFormulario.textContent = "Cadastrar produto";
-    elementos.textoBotaoSalvar.textContent = "Cadastrar produto";
-
-    elementos.botaoCancelar.style.display = "none";
-}
-
-function preencherFormulario(produto) {
-    produtoEditando = produto.id;
-
-    elementos.form.elements["name"].value = produto.name || "";
-    elementos.form.elements["category"].value = produto.category || "";
-    elementos.form.elements["categoryLabel"].value = produto.categoryLabel || "";
-    elementos.form.elements["unit"].value = produto.unit || "";
-    elementos.form.elements["price"].value = produto.price ?? "";
-    elementos.form.elements["oldPrice"].value = produto.oldPrice ?? "";
-    elementos.form.elements["badge"].value = produto.badge || "";
-
-    // A imagem não é obrigatória durante a atualização.
-    elementos.inputImagem.required = false;
-
-    elementos.textoImagem.textContent =
-        "Selecione uma nova imagem somente se desejar substituir a atual.";
-
-    if (produto.image) {
-        exibirImagem(produto.image);
-    } else {
-        limparPreview();
-    }
-
-    elementos.tituloFormulario.textContent =
-        `Atualizar: ${produto.name}`;
-
-    elementos.textoBotaoSalvar.textContent = "Salvar alterações";
-
-    elementos.botaoCancelar.style.display = "inline-flex";
-
-    window.scrollTo({
-        top: elementos.form.offsetTop - 100,
-        behavior: "smooth"
-    });
-}
-
-function renderizarTabela() {
-    elementos.tabela.innerHTML = "";
-
-    if (!produtos.length) {
-        elementos.estadoVazio.style.display = "block";
-        return;
-    }
-
-    elementos.estadoVazio.style.display = "none";
-
-    produtos.forEach((produto) => {
-        const linha = document.createElement("tr");
-
-        const imagem = produto.image
-            ? escaparHTML(produto.image)
-            : "https://via.placeholder.com/120x120?text=Produto";
-
-        linha.innerHTML = `
-            <td>
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <img
-                        class="product-thumb"
-                        src="${imagem}"
-                        alt="${escaparHTML(produto.name)}"
-                        onerror="this.onerror=null;this.src='https://via.placeholder.com/120x120?text=Produto'"
-                    />
-
-                    <div>
-                        <div class="product-name">
-                            ${escaparHTML(produto.name)}
-                        </div>
-
-                        <div class="product-meta">
-                            ID: ${escaparHTML(produto.id)}
-                        </div>
-                    </div>
-                </div>
-            </td>
-
-            <td>
-                <span class="tag">
-                    ${escaparHTML(produto.categoryLabel || produto.category || "Sem categoria")}
-                </span>
-            </td>
-
-            <td>${escaparHTML(produto.unit || "-")}</td>
-
-            <td class="price-cell">
-                ${formatarPreco(produto.price)}
-                <span class="old-price">
-                    ${formatarPreco(produto.oldPrice)}
-                </span>
-            </td>
-
-            <td>
-                ${produto.badge
-                ? `<span class="tag tag-badge">${escaparHTML(produto.badge)}</span>`
-                : "-"}
-            </td>
-
-            <td>
-                <div class="table-actions">
-                    <button
-                        class="btn-icon"
-                        type="button"
-                        title="Atualizar produto"
-                        data-editar="${escaparHTML(produto.id)}"
-                    >
-                        <i class="material-icons">edit</i>
-                    </button>
-
-                    <button
-                        class="btn-icon danger"
-                        type="button"
-                        title="Remover produto"
-                        data-remover="${escaparHTML(produto.id)}"
-                    >
-                        <i class="material-icons">delete</i>
-                    </button>
-                </div>
-            </td>
-        `;
-
-        elementos.tabela.appendChild(linha);
-    });
-}
-
-async function carregarProdutos() {
-    elementos.carregando.style.display = "block";
-    elementos.estadoVazio.style.display = "none";
-    elementos.tabela.innerHTML = "";
-
-    try {
-        const resposta = await fetch(API.listar);
-
-        const resultado = await resposta.json();
-
-        if (!resposta.ok) {
-            throw new Error(
-                resultado.mensagem || "Não foi possível carregar os produtos."
-            );
-        }
-
-        produtos = resultado;
-
-        renderizarTabela();
-
-    } catch (erro) {
-        mostrarAlerta(erro.message, "error");
-
-    } finally {
-        elementos.carregando.style.display = "none";
-    }
-}
-
-async function salvarProduto(evento) {
-    evento.preventDefault();
-
-    if (!elementos.form.reportValidity()) {
-        return;
-    }
-
-    const imagem = elementos.inputImagem.files[0];
-
-    // A imagem é obrigatória somente no cadastro.
-    if (!produtoEditando && !imagem) {
-        mostrarAlerta(
-            "Selecione uma imagem para cadastrar o produto.",
-            "error"
-        );
-        return;
-    }
-
-    const dados = new FormData(elementos.form);
-
-    const preco = normalizarNumero(dados.get("price"));
-    const precoAntigo = normalizarNumero(dados.get("oldPrice"));
-
-    if (
-        preco === "" ||
-        precoAntigo === "" ||
-        !Number.isFinite(Number(preco)) ||
-        !Number.isFinite(Number(precoAntigo)) ||
-        Number(preco) < 0 ||
-        Number(precoAntigo) < 0
-    ) {
-        mostrarAlerta("Informe valores válidos para os preços.", "error");
-        return;
-    }
-
-    dados.set("price", preco);
-    dados.set("oldPrice", precoAntigo);
-
-    try {
-        elementos.botaoSalvar.disabled = true;
-
-        elementos.textoBotaoSalvar.textContent = "Salvando...";
-
-        const atualizando = produtoEditando !== null;
-
-        const url = atualizando
-            ? API.atualizar(produtoEditando)
-            : API.cadastrar;
-
-        const resposta = await fetch(url, {
-            method: "POST",
-            body: dados
-        });
-
-        const resultado = await resposta.json();
-
-        if (!resposta.ok) {
-            throw new Error(
-                resultado.error ||
-                resultado.mensagem ||
-                "Erro ao salvar produto."
-            );
-        }
-
-        mostrarAlerta(
-            atualizando
-                ? "Produto atualizado com sucesso!"
-                : "Produto cadastrado com sucesso!"
-        );
-
-        limparFormulario();
-
-        await carregarProdutos();
-
-    } catch (erro) {
-        mostrarAlerta(erro.message, "error");
-
-    } finally {
-        elementos.botaoSalvar.disabled = false;
-
-        elementos.textoBotaoSalvar.textContent =
-            produtoEditando !== null
-                ? "Salvar alterações"
-                : "Cadastrar produto";
-    }
-}
-
-function abrirModalRemocao(id) {
-    const produto = produtos.find(
-        (item) => String(item.id) === String(id)
+function imageUrl(path) {
+  if (!path) return PLACEHOLDER;
+
+  try {
+    const url = new URL(
+      String(path),
+      SERVER_ORIGIN || window.location.origin
     );
 
-    if (!produto) {
-        return;
-    }
-
-    produtoParaRemover = produto.id;
-
-    elementos.textoRemover.textContent =
-        `Deseja realmente remover o produto "${produto.name}"?`;
-
-    elementos.modalRemover.classList.add("open");
+    return ["http:", "https:"].includes(url.protocol)
+      ? url.href
+      : PLACEHOLDER;
+  } catch {
+    return PLACEHOLDER;
+  }
 }
 
-function fecharModalRemocao() {
-    produtoParaRemover = null;
+function formatPrice(value) {
+  if (value === null || value === undefined || value === "") {
+    return "—";
+  }
 
-    elementos.modalRemover.classList.remove("open");
+  const number = Number(value);
+  return Number.isFinite(number) ? money.format(number) : "—";
 }
 
-async function removerProduto() {
-    if (produtoParaRemover === null) {
-        return;
-    }
+function editablePrice(value) {
+  if (value === null || value === undefined || value === "") {
+    return "";
+  }
 
+  const number = Number(value);
+
+  return Number.isFinite(number)
+    ? number.toFixed(2).replace(".", ",")
+    : "";
+}
+
+function parsePrice(value, label) {
+  const text = String(value).trim();
+
+  if (!/^\d{1,8}([.,]\d{1,2})?$/.test(text)) {
+    throw new Error(
+      `${label}: informe um valor de 0 a 99999999,99, ` +
+      "com até duas casas decimais e sem separador de milhar."
+    );
+  }
+
+  const number = Number(text.replace(",", "."));
+
+  if (!Number.isFinite(number) || number < 0 || number > 99999999.99) {
+    throw new Error(`${label}: valor fora do limite permitido.`);
+  }
+
+  return number.toFixed(2);
+}
+
+async function request(path, options = {}) {
+  const response = await fetch(`${API_BASE}${path}`, {
+    credentials: "same-origin",
+    ...options,
+    headers: {
+      Accept: "application/json",
+      ...(options.headers || {})
+    }
+  });
+
+  const text = await response.text();
+  let data = null;
+
+  if (text) {
     try {
-        elementos.botaoConfirmarRemocao.disabled = true;
-
-        const resposta = await fetch(
-            API.apagar(produtoParaRemover),
-            {
-                method: "POST"
-            }
-        );
-
-        const resultado = await resposta.json();
-
-        if (!resposta.ok) {
-            throw new Error(
-                resultado.mensagem || "Erro ao remover produto."
-            );
-        }
-
-        mostrarAlerta("Produto removido com sucesso!");
-
-        fecharModalRemocao();
-
-        if (String(produtoEditando) === String(produtoParaRemover)) {
-            limparFormulario();
-        }
-
-        await carregarProdutos();
-
-    } catch (erro) {
-        mostrarAlerta(erro.message, "error");
-
-    } finally {
-        elementos.botaoConfirmarRemocao.disabled = false;
+      data = JSON.parse(text);
+    } catch {
+      if (response.ok) {
+        throw new Error("O servidor retornou uma resposta que não é JSON.");
+      }
     }
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      data?.error ||
+      data?.mensagem ||
+      `Erro HTTP ${response.status}`
+    );
+  }
+
+  return data;
 }
 
-// Eventos do formulário.
+function updateStats() {
+  $("totalProducts").textContent = products.length;
+  $("navCount").textContent = products.length;
 
-elementos.form.addEventListener("submit", salvarProduto);
+  $("totalCategories").textContent = new Set(
+    products.map(categoryKey).filter(Boolean)
+  ).size;
 
-document.getElementById("btnNovoProduto").addEventListener("click", () => {
-    limparFormulario();
+  $("totalDiscounts").textContent = products.filter((product) => {
+    const price = Number(product.price);
+    const oldPrice = Number(product.oldPrice);
 
-    document.getElementById("name").focus();
+    return Number.isFinite(price) &&
+      Number.isFinite(oldPrice) &&
+      oldPrice > price;
+  }).length;
+}
+
+function updateCategoryFilter() {
+  const selected = $("categoryFilter").value;
+  const categories = new Map();
+
+  products.forEach((product) => {
+    const key = categoryKey(product);
+    if (key) categories.set(key, categoryLabel(product));
+  });
+
+  $("categoryFilter").replaceChildren(
+    new Option("Todas as categorias", "")
+  );
+
+  [...categories.entries()]
+    .sort((a, b) => a[1].localeCompare(b[1], "pt-BR"))
+    .forEach(([value, label]) => {
+      $("categoryFilter").add(new Option(label, value));
+    });
+
+  if (categories.has(selected)) {
+    $("categoryFilter").value = selected;
+  }
+}
+
+function textCell(value, className = "") {
+  const td = document.createElement("td");
+  td.textContent = value;
+  td.className = className;
+  return td;
+}
+
+function pillCell(value) {
+  const td = document.createElement("td");
+
+  if (!value) {
+    td.textContent = "—";
+    return td;
+  }
+
+  const span = document.createElement("span");
+  span.className = "pill";
+  span.textContent = value;
+  span.title = value;
+  td.append(span);
+
+  return td;
+}
+
+function createRow(product) {
+  const row = document.createElement("tr");
+  const productCell = document.createElement("td");
+  const container = document.createElement("div");
+  container.className = "product-cell";
+
+  const image = document.createElement("img");
+  image.className = "thumb";
+  image.alt = "";
+  image.loading = "lazy";
+  image.src = imageUrl(product.image);
+
+  image.addEventListener("error", () => {
+    image.src = PLACEHOLDER;
+  }, { once: true });
+
+  const description = document.createElement("div");
+  const name = document.createElement("span");
+  name.className = "product-name";
+  name.textContent = product.name || "Produto sem nome";
+  name.title = product.name || "";
+
+  const id = document.createElement("span");
+  id.className = "product-meta";
+  id.textContent = `ID #${product.id}`;
+
+  description.append(name, id);
+  container.append(image, description);
+  productCell.append(container);
+
+  const actionsCell = document.createElement("td");
+  const actions = document.createElement("div");
+  actions.className = "actions";
+
+  const editButton = document.createElement("button");
+  editButton.type = "button";
+  editButton.className = "action-btn";
+  editButton.textContent = "Editar";
+  editButton.setAttribute("aria-label", `Editar ${product.name}`);
+  editButton.addEventListener("click", () => openProduct(product));
+
+  const deleteButton = document.createElement("button");
+  deleteButton.type = "button";
+  deleteButton.className = "action-btn delete";
+  deleteButton.textContent = "Remover";
+  deleteButton.setAttribute("aria-label", `Remover ${product.name}`);
+  deleteButton.addEventListener("click", () => openDelete(product));
+
+  actions.append(editButton, deleteButton);
+  actionsCell.append(actions);
+
+  row.append(
+    productCell,
+    pillCell(categoryLabel(product)),
+    textCell(product.unit || "—"),
+    textCell(formatPrice(product.price), "price"),
+    textCell(formatPrice(product.oldPrice)),
+    pillCell(product.badge),
+    actionsCell
+  );
+
+  return row;
+}
+
+function renderProducts() {
+  $("productRows").replaceChildren();
+
+  if (loading || listError) {
+    $("tableWrap").hidden = true;
+    $("listState").hidden = false;
+    $("listState").textContent = loading
+      ? "Carregando produtos..."
+      : listError;
+
+    $("listCount").textContent = loading
+      ? "Consultando catálogo."
+      : "Não foi possível carregar o catálogo.";
+
+    return;
+  }
+
+  const search = normalizeText($("search").value.trim());
+  const selectedCategory = $("categoryFilter").value;
+
+  const filtered = products.filter((product) => {
+    const searchable = normalizeText([
+      product.id,
+      product.name,
+      product.category,
+      product.categoryLabel
+    ].join(" "));
+
+    return searchable.includes(search) &&
+      (!selectedCategory || categoryKey(product) === selectedCategory);
+  });
+
+  $("tableWrap").hidden = filtered.length === 0;
+  $("listState").hidden = filtered.length > 0;
+
+  if (!filtered.length) {
+    $("listState").textContent = products.length
+      ? "Nenhum produto corresponde aos filtros informados."
+      : "Seu catálogo está vazio. Clique em “Novo produto” para começar.";
+  } else {
+    const fragment = document.createDocumentFragment();
+
+    filtered.forEach((product) => {
+      fragment.append(createRow(product));
+    });
+
+    $("productRows").append(fragment);
+  }
+
+  $("listCount").textContent =
+    `Exibindo ${filtered.length} de ${products.length} produto(s).`;
+}
+
+async function loadProducts() {
+  if (loading) return false;
+
+  loading = true;
+  listError = "";
+  $("refresh").disabled = true;
+  renderProducts();
+
+  try {
+    const data = await request("produto/listar");
+
+    if (!Array.isArray(data)) {
+      throw new Error("A listagem deve retornar um array de produtos.");
+    }
+
+    products = data;
+    updateStats();
+    updateCategoryFilter();
+
+    return true;
+  } catch (error) {
+    listError = `Não foi possível listar os produtos: ${error.message}`;
+    return false;
+  } finally {
+    loading = false;
+    $("refresh").disabled = false;
+    renderProducts();
+  }
+}
+
+function clearObjectUrl() {
+  if (objectUrl) {
+    URL.revokeObjectURL(objectUrl);
+    objectUrl = null;
+  }
+}
+
+function setPreview(source) {
+  $("imagePreview").src = source || PLACEHOLDER;
+}
+
+$("imagePreview").addEventListener("error", () => {
+  if ($("imagePreview").getAttribute("src") !== PLACEHOLDER) {
+    setPreview(PLACEHOLDER);
+    $("imageHint").textContent =
+      "Não foi possível visualizar a imagem.";
+  }
 });
 
-document.getElementById("btnRecarregar").addEventListener(
-    "click",
-    carregarProdutos
-);
+function restoreImageSelection() {
+  clearObjectUrl();
+  $("imageFile").value = "";
+  $("clearImage").hidden = true;
 
-elementos.botaoCancelar.addEventListener("click", limparFormulario);
+  const editing = editingId !== null;
 
-// Pré-visualização da imagem selecionada.
+  setPreview(editing ? imageUrl(currentImage) : PLACEHOLDER);
 
-elementos.inputImagem.addEventListener("change", (evento) => {
-    const arquivo = evento.target.files[0];
+  $("fileName").textContent = editing
+    ? "Nenhuma nova imagem selecionada."
+    : "Nenhum arquivo selecionado.";
 
-    if (!arquivo) {
-        if (produtoEditando !== null) {
-            const produto = produtos.find(
-                (item) => String(item.id) === String(produtoEditando)
-            );
+  $("imageHint").textContent = editing
+    ? "A imagem atual será mantida se você não selecionar outra."
+    : "Selecione uma imagem para cadastrar o produto.";
+}
 
-            if (produto?.image) {
-                exibirImagem(produto.image);
-            } else {
-                limparPreview();
-            }
-        } else {
-            limparPreview();
-        }
+function openProduct(product = null) {
+  $("productForm").reset();
+  $("formError").hidden = true;
 
-        return;
-    }
+  editingId = product ? product.id : null;
+  currentImage = product?.image || "";
 
-    const tiposPermitidos = [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-    ];
+  const editing = editingId !== null;
 
-    if (!tiposPermitidos.includes(arquivo.type)) {
-        evento.target.value = "";
+  $("dialogTitle").textContent = editing
+    ? "Editar produto"
+    : "Novo produto";
 
-        mostrarAlerta(
-            "Formato inválido. Utilize JPG, PNG ou WEBP.",
-            "error"
-        );
+  $("saveProduct").textContent = editing
+    ? "Salvar alterações"
+    : "Cadastrar produto";
 
-        return;
-    }
+  $("imageLabel").textContent = editing
+    ? "Imagem do produto"
+    : "Imagem do produto *";
 
-    if (arquivo.size > 5 * 1024 * 1024) {
-        evento.target.value = "";
+  ["name", "category", "categoryLabel", "unit", "badge"].forEach((field) => {
+    $(field).value = product?.[field] ?? "";
+  });
 
-        mostrarAlerta(
-            "A imagem não pode ultrapassar 5 MB.",
-            "error"
-        );
+  $("price").value = editing ? editablePrice(product.price) : "";
+  $("oldPrice").value = editing ? editablePrice(product.oldPrice) : "";
 
-        return;
-    }
+  restoreImageSelection();
+  $("productDialog").showModal();
+  $("name").focus();
+}
 
-    const url = URL.createObjectURL(arquivo);
-
-    urlImagemTemporaria = url;
-
-    elementos.previewImagem.src = url;
-    elementos.previewImagem.style.display = "block";
+$("chooseImage").addEventListener("click", () => {
+  $("imageFile").click();
 });
 
-// Eventos da tabela.
+$("clearImage").addEventListener("click", restoreImageSelection);
 
-elementos.tabela.addEventListener("click", (evento) => {
-    const botaoEditar = evento.target.closest("[data-editar]");
-    const botaoRemover = evento.target.closest("[data-remover]");
+$("imageFile").addEventListener("change", () => {
+  const file = $("imageFile").files[0];
 
-    if (botaoEditar) {
-        const produto = produtos.find(
-            (item) => String(item.id) === String(botaoEditar.dataset.editar)
-        );
+  if (!file) {
+    restoreImageSelection();
+    return;
+  }
 
-        if (produto) {
-            preencherFormulario(produto);
-        }
-    }
+  if (!file.type.startsWith("image/")) {
+    restoreImageSelection();
+    showError("formError", "Selecione um arquivo de imagem.");
+    return;
+  }
 
-    if (botaoRemover) {
-        abrirModalRemocao(botaoRemover.dataset.remover);
-    }
+  clearObjectUrl();
+  $("formError").hidden = true;
+
+  objectUrl = URL.createObjectURL(file);
+  setPreview(objectUrl);
+
+  $("fileName").textContent =
+    `${file.name} • ${(file.size / 1024).toFixed(1)} KB`;
+
+  $("imageHint").textContent =
+    "A imagem será enviada quando você salvar o produto.";
+
+  $("clearImage").hidden = false;
 });
 
-// Eventos do modal.
+function closeProduct() {
+  if (!saving) $("productDialog").close();
+}
 
-elementos.botaoConfirmarRemocao.addEventListener(
-    "click",
-    removerProduto
-);
-
-elementos.botaoCancelarRemocao.addEventListener(
-    "click",
-    fecharModalRemocao
-);
-
-elementos.modalRemover.addEventListener("click", (evento) => {
-    if (evento.target === elementos.modalRemover) {
-        fecharModalRemocao();
-    }
+$("productDialog").addEventListener("close", () => {
+  clearObjectUrl();
+  $("imageFile").value = "";
+  setPreview(PLACEHOLDER);
 });
 
-// Inicialização.
+$("productDialog").addEventListener("cancel", (event) => {
+  if (saving) event.preventDefault();
+});
 
-carregarProdutos();
+function setSaving(value) {
+  saving = value;
+
+  $("productForm").querySelectorAll("button, input").forEach((element) => {
+    element.disabled = value;
+  });
+
+  $("saveProduct").textContent = value
+    ? "Salvando..."
+    : editingId !== null
+      ? "Salvar alterações"
+      : "Cadastrar produto";
+}
+
+$("productForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (saving) return;
+
+  $("formError").hidden = true;
+
+  const editing = editingId !== null;
+  const id = editingId;
+  const file = $("imageFile").files[0];
+
+  let formData;
+
+  try {
+    const name = $("name").value.trim();
+
+    if (!name) {
+      throw new Error("Informe o nome do produto.");
+    }
+
+    if (!editing && !file) {
+      throw new Error("Selecione uma imagem para cadastrar o produto.");
+    }
+
+    if (file && !file.type.startsWith("image/")) {
+      throw new Error("Selecione um arquivo de imagem.");
+    }
+
+    const payload = {
+      name,
+      category: $("category").value.trim(),
+      categoryLabel: $("categoryLabel").value.trim(),
+      unit: $("unit").value.trim(),
+      price: parsePrice($("price").value, "Preço atual"),
+      oldPrice: parsePrice($("oldPrice").value, "Preço anterior"),
+      badge: $("badge").value.trim()
+    };
+
+    formData = new FormData();
+
+    Object.entries(payload).forEach(([key, value]) => {
+      formData.append(key, value);
+    });
+
+    // Na edição, sem arquivo, o backend preserva a imagem atual.
+    if (file) {
+      formData.append("image", file);
+    }
+  } catch (error) {
+    showError("formError", error.message);
+    return;
+  }
+
+  setSaving(true);
+
+  try {
+    const path = editing
+      ? `produto/atualizar/${encodeURIComponent(id)}`
+      : "produto/cadastrar";
+
+    // Não definir Content-Type manualmente ao enviar FormData.
+    await request(path, {
+      method: "POST",
+      body: formData
+    });
+  } catch (error) {
+    showError("formError", error.message);
+    return;
+  } finally {
+    setSaving(false);
+  }
+
+  $("productDialog").close();
+
+  const refreshed = await loadProducts();
+  const message = editing
+    ? "Produto atualizado com sucesso."
+    : "Produto cadastrado com sucesso.";
+
+  showNotice(
+    refreshed
+      ? message
+      : `${message} Não foi possível recarregar a lista. ` +
+      "Clique em “Atualizar lista”.",
+    !refreshed
+  );
+});
+
+function openDelete(product) {
+  deletingId = product.id;
+  $("deleteError").hidden = true;
+
+  $("deleteDescription").textContent =
+    `Deseja remover “${product.name}” (ID #${product.id})?`;
+
+  $("deleteDialog").showModal();
+  $("cancelDelete").focus();
+}
+
+function closeDelete() {
+  if (!deleting) $("deleteDialog").close();
+}
+
+$("deleteDialog").addEventListener("cancel", (event) => {
+  if (deleting) event.preventDefault();
+});
+
+$("confirmDelete").addEventListener("click", async () => {
+  if (deleting || deletingId === null) return;
+
+  const id = deletingId;
+  deleting = true;
+  $("deleteError").hidden = true;
+
+  $("deleteDialog").querySelectorAll("button").forEach((button) => {
+    button.disabled = true;
+  });
+
+  $("confirmDelete").textContent = "Removendo...";
+
+  try {
+    await request(`produto/apagar/${encodeURIComponent(id)}`, {
+      method: "POST"
+    });
+  } catch (error) {
+    showError("deleteError", error.message);
+    return;
+  } finally {
+    deleting = false;
+
+    $("deleteDialog").querySelectorAll("button").forEach((button) => {
+      button.disabled = false;
+    });
+
+    $("confirmDelete").textContent = "Remover produto";
+  }
+
+  $("deleteDialog").close();
+  deletingId = null;
+
+  const refreshed = await loadProducts();
+
+  showNotice(
+    refreshed
+      ? "Produto removido com sucesso."
+      : "Produto removido, mas a lista não pôde ser recarregada. " +
+      "Clique em “Atualizar lista”.",
+    !refreshed
+  );
+});
+
+$("newProduct").addEventListener("click", () => openProduct());
+$("refresh").addEventListener("click", loadProducts);
+$("search").addEventListener("input", renderProducts);
+$("categoryFilter").addEventListener("change", renderProducts);
+
+$("closeProduct").addEventListener("click", closeProduct);
+$("cancelProduct").addEventListener("click", closeProduct);
+$("closeDelete").addEventListener("click", closeDelete);
+$("cancelDelete").addEventListener("click", closeDelete);
+
+setPreview(PLACEHOLDER);
+loadProducts();

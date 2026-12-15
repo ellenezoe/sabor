@@ -1,28 +1,28 @@
 const formProduto = document.getElementById("formProduto");
 
-formProduto.addEventListener("submit", async (event) => {
-    event.preventDefault();
+formProduto.addEventListener("submit", async (Event) => {
+    Event.preventDefault();
+
     const dados = new FormData(formProduto);
 
-
     try {
-        const response = await fetch("http://localhost:3000/api/produto/cadastrar", {
+        const response = await fetch("/api/produto/cadastrar", {
             method: "POST",
             body: dados
         });
 
         const resultado = await response.json();
-
-        if (!response.ok) {
+        
+        if(!response.ok){
             throw new Error(resultado.mensagem);
         }
 
+        console.log(resultado);
         //mostra um alerta com uma mensagem
         alert(resultado.mensagem);
-
-        //zera todos os campos do formulario html
-        formProduto.reset();
+        formProduto.reset(); //zera todos os campos do formulario HTML
     } catch (error) {
-        console.log(error);
+        console.error(error);
+        alert(error.message || "Não foi possível cadastrar o produto.");
     }
 });
